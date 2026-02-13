@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Просто для тебя</title>
+
+<style>
+body{
+    margin:0;
+    background:linear-gradient(180deg,#ffd6e0,#fff1f4);
+    font-family:-apple-system,BlinkMacSystemFont,Arial;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+    text-align:center;
+    overflow:hidden;
+}
+
+.card{
+    background:white;
+    padding:25px;
+    border-radius:20px;
+    width:90%;
+    max-width:380px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.15);
+    animation:fade 1s;
+}
+
+img{
+    width:100%;
+    border-radius:15px;
+    margin-bottom:15px;
+}
+
+h2{
+    color:#ff4d6d;
+}
+
+p{
+    font-size:17px;
+    line-height:1.4;
+}
+
+button{
+    width:100%;
+    padding:15px;
+    margin-top:15px;
+    border:none;
+    border-radius:14px;
+    font-size:16px;
+    background:#ff4d6d;
+    color:white;
+}
+
+.small{
+    background:#eee;
+    color:#444;
+}
+
+@keyframes fade{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1;}
+}
+
+.heart{
+    position:fixed;
+    bottom:-20px;
+    font-size:18px;
+    color:#ff4d6d;
+    animation:up 6s linear;
+}
+
+@keyframes up{
+    to{
+        transform:translateY(-110vh);
+        opacity:0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <img src="photo.jpg">
+    <h2>Просто хотел сказать</h2>
+
+    <p id="text">
+        Ты всегда будешь для меня самой особенной звёздочкой.  
+        И я рад, что ты есть, продолжай сиять.
+    </p>
+
+    <button onclick="next()">нажми сюда</button>
+    <button class="small" onclick="hearts()">и сюда тоже можно</button>
+</div>
+
+<script>
+let step=0;
+
+function next(){
+ step++;
+
+ if(step==1){
+  document.getElementById("text").innerHTML=
+  "Иногда хочется просто напомнить:<br><b>ты милашка</b>";
+ }
+
+ else if(step==2){
+  document.getElementById("text").innerHTML=
+  "Ты самая лучшая и красивая.<br>Никогда в этом не сомневайся";
+ }
+
+ else{
+  document.getElementById("text").innerHTML=
+  "Улыбнись там чуть-чуть.<br>И не забывай меня пожалуйста.";
+  hearts();
+ }
+}
+
+function hearts(){
+ setInterval(()=>{
+   let h=document.createElement("div");
+   h.className="heart";
+   h.innerHTML="❤";
+   h.style.left=Math.random()*100+"vw";
+   document.body.appendChild(h);
+   setTimeout(()=>h.remove(),6000);
+ },250);
+}
+</script>
+
+</body>
+</html>
